@@ -1,0 +1,41 @@
+services:
+  # ─── Backend (Web Service) ───────────────────────────────────────────────────
+  - type: web
+    name: studysync-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGO_URI
+        sync: false        # Render dashboard mein manually daalna
+      - key: JWT_SECRET
+        sync: false        # Render dashboard mein manually daalna
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CLIENT_URL
+        sync: false        # Frontend URL deploy hone ke baad daalna
+
+  # ─── Frontend (Static Site) ──────────────────────────────────────────────────
+  - type: web
+    name: studysync-frontend
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false        # Backend URL deploy hone ke baad daalna
+      - key: VITE_SOCKET_URL
+        sync: false        # Backend URL deploy hone ke baad daalna
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-cache
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
