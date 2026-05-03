@@ -231,7 +231,7 @@ export default function Learn() {
         <button onClick={save} className="btn-primary w-full">Save Learning 🚀</button>
       </div>
 
-      {/* Tabs — Mine vs Friend */}
+      {/* Tabs - Mine vs Friend */}
       <div className="flex gap-1 p-1 rounded-xl" style={{ background: 'rgba(255,255,255,0.05)' }}>
         {[['mine', `Mera (${entries.length})`], ['friend', `Friend ka (${friendEntries.length})`]].map(([v, label]) => (
           <button key={v} onClick={() => { setActiveTab(v); setFilterTag(''); }}
