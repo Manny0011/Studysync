@@ -204,7 +204,8 @@ export default function Learn() {
         )}
       </div>
 
-      {/* ── Naya Learning Add Karo ── */}
+      {/* Naya Learning Add Karo */}
+      <div className="card-glow space-y-4">
         <h2 className="font-bold" style={{ color: '#e8e4ff' }}>+ Naya Learning Add Karo</h2>
         {saved && (
           <div className="px-3 py-2 rounded-xl text-sm font-medium animate-fade-in"
